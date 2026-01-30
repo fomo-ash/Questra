@@ -1,5 +1,5 @@
 const Quiz = require("../models/quiz");
-
+const { generateAIQuestions} = require('../services/ai.service')
 
 exports.createQuiz = async (req, res) => {
   try {
@@ -63,3 +63,26 @@ exports.deleteQuiz = async (req, res) => {
     res.status(500).json({ message: err.message });
   }
 };
+
+exports.generateAIQuiz= async (req,res)=>{
+  try {
+    const { topic, count, difficulty}= req.body;
+
+        const questions = await generateAIQuestions(topic, count);
+
+    const quiz = await Quiz.create({
+      title: `${topic} Quiz`,
+      topic,
+      difficulty,
+      questions,
+      createdBy: req.user._id
+    });
+
+    res.status(201).json({ message: "AI Quiz generated successfully", quiz});
+
+  }
+
+  catch(err){
+     res.status(500).json({ message: err.message });
+  }
+}

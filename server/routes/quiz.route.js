@@ -4,7 +4,7 @@ const {
   createQuiz,
   deleteQuiz,
   getAllQuizzes,
-  getQuizById
+  getQuizById, generateAIQuiz
 } = require("../controllers/quizcontroller");
 
 
@@ -19,4 +19,5 @@ router.get("/", getAllQuizzes)
 
 router.get("/:id", getQuizById)
 
+router.post("/generate-ai", protect, generateAIQuiz)
 module.exports= router;
